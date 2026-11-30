@@ -1,0 +1,37 @@
+ body {
+            background-color: #d3d3d3;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #000000;
+            margin: 20px;
+        }
+        .oldal {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #000080;
+            margin-bottom: 5px;
+        }
+        h2 {
+            background-color: #e0e0e0;
+            border-left: 5px solid #000080;
+            padding: 5px 10px;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .elerhetoseg {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        hr {
+            border: 1px solid #808080;
+        }
+        ul {
+            line-height: 1.5;
+        }
+        li {
+            margin-bottom: 5px;
+        }

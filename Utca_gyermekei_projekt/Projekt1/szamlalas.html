@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esemény Visszaszámláló</title>
+    <link rel="stylesheet" href="dizajn.css" />
+    <link rel="icon" type="image/png" href="logo.png" />
+  </head>
+  <body>
+    <div class="keret">
+      <div class="valaszto-container">
+        <label for="event-select" class="valaszto-label"
+          >Válassz eseményt:</label
+        >
+        <select id="event-select" class="valaszto-dropdown">
+          <option value="christmas">Karácsony</option>
+          <option value="newyear">Szilveszter</option>
+          <option value="halloween">Halloween</option>
+          <option value="summer">Nyári szünet</option>
+          <option value="birthday">Zsolt-Szülinap</option>
+          <option value="birthday2">Farkas-Szülinap</option>
+          <option value="birthday3">Dominik-Szülinap</option>
+        </select>
+      </div>
+
+      <div class="csillogas-wrapper">
+        <h1 class="csillogas-felirat" id="event-title">KARÁCSONY</h1>
+      </div>
+
+      <div class="szamlalo-container">
+        <div class="szamlalo-doboz">
+          <span class="number" id="months">00</span>
+          <span class="label">Hónap</span>
+        </div>
+        <div class="szamlalo-doboz">
+          <span class="number" id="weeks">00</span>
+          <span class="label">Hét</span>
+        </div>
+        <div class="szamlalo-doboz">
+          <span class="number" id="days">00</span>
+          <span class="label">Nap</span>
+        </div>
+        <div class="szamlalo-doboz">
+          <span class="number" id="hours">00</span>
+          <span class="label">Óra</span>
+        </div>
+        <div class="szamlalo-doboz">
+          <span class="number" id="minutes">00</span>
+          <span class="label">Perc</span>
+        </div>
+        <div class="szamlalo-doboz">
+          <span class="number" id="seconds">00</span>
+          <span class="label">Mperc</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const events = {
+        christmas: {
+          name: "KARÁCSONY",
+          month: 11,
+          day: 25,
+          bgImage: "url('./karacsony.jpg')",
+          shadowColor: "rgba(255, 101, 222, 0.9)",
+        },
+        newyear: {
+          name: "SZILVESZTER",
+          month: 11,
+          day: 31,
+          bgImage: "url('./szilveszter.jpg')",
+          shadowColor: "rgba(255, 215, 0, 0.9)",
+        },
+        halloween: {
+          name: "HALLOWEEN",
+          month: 9,
+          day: 31,
+          bgImage: "url('./halloween.jpg')",
+          shadowColor: "rgba(255, 117, 24, 0.9)",
+        },
+        summer: {
+          name: "NYÁRI SZÜNET",
+          month: 5,
+          day: 15,
+          bgImage: "url('./nyariszunet.jpg')",
+          shadowColor: "rgba(0, 210, 255, 0.9)",
+        },
+        birthday: {
+          name: "SZÜLETÉSNAP",
+          month: 5,
+          day: 2,
+          bgImage: "url('./szulinapzs.jpg')",
+          shadowColor: "rgba(21, 72, 238, 0.9)",
+        },
+        birthday2: {
+          name: "SZÜLETÉSNAP",
+          month: 2,
+          day: 3,
+          bgImage: "url('./szulinapfark.jpg')",
+          shadowColor: "rgba(21, 72, 238, 0.9)",
+        },
+        birthday3: {
+          name: "SZÜLETÉSNAP",
+          month: 2,
+          day: 22,
+          bgImage: "url('./szulinap.jpg')",
+          shadowColor: "rgba(21, 72, 238, 0.9)",
+        },
+      };
+
+      const eventSelect = document.getElementById("event-select");
+      const eventTitle = document.getElementById("event-title");
+
+      function getNextEventDate(eventKey) {
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const target = events[eventKey];
+
+        let targetDate = new Date(
+          currentYear,
+          target.month,
+          target.day,
+          0,
+          0,
+          0,
+        );
+
+        if (now > targetDate) {
+          targetDate = new Date(
+            currentYear + 1,
+            target.month,
+            target.day,
+            0,
+            0,
+            0,
+          );
+        }
+
+        return targetDate;
+      }
+
+      function padZero(val) {
+        return val < 10 ? "0" + val : val;
+      }
+
+      function applyTheme(selectedKey) {
+        const currentEvent = events[selectedKey];
+
+        document.body.style.backgroundImage = currentEvent.bgImage;
+
+        const shadowValue = `0 0 15px ${currentEvent.shadowColor}, 0 0 25px ${currentEvent.shadowColor}`;
+        eventTitle.style.textShadow = shadowValue;
+
+        const elementsToShadow = document.querySelectorAll(
+          ".szamlalo-doboz .number, .szamlalo-doboz .label",
+        );
+        elementsToShadow.forEach((el) => {
+          el.style.textShadow = shadowValue;
+        });
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const selectedKey = eventSelect.value;
+        const targetDate = getNextEventDate(selectedKey);
+
+        eventTitle.innerText = events[selectedKey].name;
+
+        let tempDate = new Date(now.getTime());
+
+        let months = 0;
+        while (true) {
+          let nextMonth = new Date(tempDate);
+          nextMonth.setMonth(nextMonth.getMonth() + 1);
+          if (nextMonth <= targetDate) {
+            months++;
+            tempDate = nextMonth;
+          } else {
+            break;
+          }
+        }
+
+        let diff = targetDate - tempDate;
+
+        const msInWeek = 1000 * 60 * 60 * 24 * 7;
+        const weeks = Math.floor(diff / msInWeek);
+        diff %= msInWeek;
+
+        const msInDay = 1000 * 60 * 60 * 24;
+        const days = Math.floor(diff / msInDay);
+        diff %= msInDay;
+
+        const msInHour = 1000 * 60 * 60;
+        const hours = Math.floor(diff / msInHour);
+        diff %= msInHour;
+
+        const msInMinute = 1000 * 60;
+        const minutes = Math.floor(diff / msInMinute);
+        diff %= msInMinute;
+
+        const seconds = Math.floor(diff / 1000);
+
+        document.getElementById("months").innerText = padZero(months);
+        document.getElementById("weeks").innerText = padZero(weeks);
+        document.getElementById("days").innerText = padZero(days);
+        document.getElementById("hours").innerText = padZero(hours);
+        document.getElementById("minutes").innerText = padZero(minutes);
+        document.getElementById("seconds").innerText = padZero(seconds);
+      }
+
+      eventSelect.addEventListener("change", () => {
+        applyTheme(eventSelect.value);
+        updateCountdown();
+      });
+
+      applyTheme(eventSelect.value);
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+    </script>
+  </body>
+</html>

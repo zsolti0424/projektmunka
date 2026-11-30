@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e9ecef;
+  color: #2b2d42;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+.cv-container {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  display: flex;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Bal oldali sáv */
+.sidebar {
+  width: 33%;
+  background-color: #1d3557;
+  color: #f1faee;
+  padding: 30px 22px;
+}
+
+.sidebar h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid #457b9d;
+  padding-bottom: 5px;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  color: #a8dadc;
+}
+
+.sidebar h2:first-child {
+  margin-top: 0;
+}
+
+.sidebar p,
+.sidebar li {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li::before {
+  content: "• ";
+  color: #a8dadc;
+}
+
+/* Jobb oldali fő tartalom */
+.main-content {
+  width: 67%;
+  padding: 35px 30px;
+}
+
+header {
+  border-bottom: 2px solid #1d3557;
+  padding-bottom: 15px;
+  margin-bottom: 22px;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #1d3557;
+  letter-spacing: 0.5px;
+}
+
+header .subtitle {
+  font-size: 15px;
+  color: #457b9d;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+.section h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #1d3557;
+  border-bottom: 1px solid #dee2e6;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+
+.item {
+  margin-bottom: 14px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.item-title {
+  font-weight: 700;
+}

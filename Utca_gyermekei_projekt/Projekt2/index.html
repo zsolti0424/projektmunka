@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8">
+    <title>Számológép & Váltó</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app">
+      <nav>
+        <button class="tab active" data-target="calc">Számológép</button>
+        <button class="tab" data-target="conv">Váltó</button>
+      </nav>
+
+      <div id="calc" class="section active">
+        <div id="display">0</div>
+        <div class="grid">
+          <button class="fn" onclick="clearCalc()">C</button>
+          <button class="op" onclick="append('/')">÷</button>
+          <button class="op" onclick="append('*')">×</button>
+          <button class="fn" onclick="del()">⌫</button>
+          <button onclick="append('7')">7</button>
+          <button onclick="append('8')">8</button>
+          <button onclick="append('9')">9</button>
+          <button class="op" onclick="append('-')">-</button>
+          <button onclick="append('4')">4</button>
+          <button onclick="append('5')">5</button>
+          <button onclick="append('6')">6</button>
+          <button class="op" onclick="append('+')">+</button>
+          <button onclick="append('1')">1</button>
+          <button onclick="append('2')">2</button>
+          <button onclick="append('3')">3</button>
+          <button class="eq" style="grid-row: span 2" onclick="calc()">=</button>
+          <button onclick="append('0')" style="grid-column: span 2">0</button>
+          <button onclick="append('.')">.</button>
+        </div>
+      </div>
+
+      <div id="conv" class="section">
+        <select id="cat" onchange="updateUnits()">
+          <option value="length">Hosszúság (m, km, cm)</option>
+          <option value="weight">Tömeg (kg, g, lb)</option>
+        </select>
+        <input type="number" id="v1" value="1" oninput="convert()">
+        <select id="u1" onchange="convert()"></select>
+        <span>↓</span>
+        <input type="number" id="v2" readonly>
+        <select id="u2" onchange="convert()"></select>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
